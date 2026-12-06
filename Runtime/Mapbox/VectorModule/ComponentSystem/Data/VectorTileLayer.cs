@@ -11,7 +11,7 @@ namespace Mapbox.VectorModule.ComponentSystem.Data
         /// <summary>
         /// Class to access a vector tile layer
         /// </summary>
-        public VectorTileLayer(ref ReadOnlySpan<byte> data)
+        public VectorTileLayer(ReadOnlySpan<byte> data)
         {
             Data = data;
             _FeaturesData = new List<Vector2Int>();

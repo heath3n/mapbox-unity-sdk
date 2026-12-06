@@ -8,7 +8,7 @@ namespace Mapbox.VectorModule.ComponentSystem.Data
         
         public VectorTile(ReadOnlySpan<byte> data)
         {
-            _VTR = new VectorTileReader(ref data);
+            _VTR = new VectorTileReader(data);
         }
 
         public bool TryGetLayer(string layerName, out VectorTileLayer layer)

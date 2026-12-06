@@ -13,7 +13,7 @@ namespace Mapbox.VectorModule.ComponentSystem.Data
         private Dictionary<string, Vector2Int> _layerViews;
         private readonly ReadOnlySpan<byte> _data;
 
-        public VectorTileReader(ref ReadOnlySpan<byte> data)
+        public VectorTileReader(ReadOnlySpan<byte> data)
         {
             _data = data;
             _layerViews = new Dictionary<string, Vector2Int>();
@@ -81,7 +81,7 @@ namespace Mapbox.VectorModule.ComponentSystem.Data
         
         private VectorTileLayer getLayer(ReadOnlySpan<byte> layerData)
         {
-            var layer = new VectorTileLayer(ref layerData);
+            var layer = new VectorTileLayer(layerData);
             var layerReader = new PbfReader(layer.Data);
             while (layerReader.NextByte())
             {
